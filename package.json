@@ -1,0 +1,31 @@
+{
+  "name": "x-post-optimizer",
+  "version": "1.0.0",
+  "description": "Chrome extension to optimize X posts for maximum reach based on the recommendation algorithm",
+  "scripts": {
+    "build": "npm run build:content && npm run build:background && npm run build:popup",
+    "build:content": "esbuild src/content/index.ts --bundle --outfile=dist/content.js --format=iife --target=chrome100",
+    "build:background": "esbuild src/background/index.ts --bundle --outfile=dist/background.js --format=esm --target=chrome100",
+    "build:popup": "esbuild src/popup/popup.ts --bundle --outfile=src/popup/popup.js --format=iife --target=chrome100",
+    "watch": "npm-run-all --parallel watch:*",
+    "watch:content": "esbuild src/content/index.ts --bundle --outfile=dist/content.js --format=iife --target=chrome100 --watch",
+    "watch:background": "esbuild src/background/index.ts --bundle --outfile=dist/background.js --format=esm --target=chrome100 --watch",
+    "watch:popup": "esbuild src/popup/popup.ts --bundle --outfile=src/popup/popup.js --format=iife --target=chrome100 --watch",
+    "clean": "rm -rf dist && mkdir dist",
+    "package": "npm run build && zip -r x-post-optimizer.zip manifest.json dist src/popup/popup.html src/popup/popup.js styles assets"
+  },
+  "devDependencies": {
+    "esbuild": "^0.19.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.3.0"
+  },
+  "keywords": [
+    "chrome-extension",
+    "x",
+    "twitter",
+    "algorithm",
+    "optimization"
+  ],
+  "author": "",
+  "license": "MIT"
+}
