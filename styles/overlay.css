@@ -1,20 +1,38 @@
-/**
- * X Post Optimizer - Overlay Styles
- * Designed to match X's dark theme
- */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&display=swap");
 
 .xpo-overlay {
   position: fixed;
   z-index: 10000;
-  width: 300px;
-  background: #15202b;
-  border: 1px solid #38444d;
+  width: 280px;
+  height: 100vh;
+  background: rgba(21, 32, 43, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(56, 68, 77, 0.5);
   border-radius: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-y: scroll;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  font-family:
+    "DM Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
   color: #e7e9ea;
-  overflow: hidden;
-  transition: all 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.xpo-overlay.xpo-dragging {
+  opacity: 0.9;
+  transform: scale(1.02);
+  cursor: grabbing;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
 }
 
 .xpo-overlay.xpo-collapsed {
@@ -31,8 +49,14 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 16px;
-  background: #192734;
-  border-bottom: 1px solid #38444d;
+  background: rgba(25, 39, 52, 0.8);
+  border-bottom: 1px solid rgba(56, 68, 77, 0.5);
+  cursor: grab;
+  user-select: none;
+}
+
+.xpo-header:active {
+  cursor: grabbing;
 }
 
 .xpo-logo {
@@ -51,36 +75,92 @@
   color: #e7e9ea;
 }
 
-.xpo-toggle {
+/* AI Badge */
+.xpo-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(29, 155, 240, 0.1);
+  color: #1d9bf0;
+  border: 1px solid rgba(29, 155, 240, 0.2);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.xpo-close {
   width: 28px;
   height: 28px;
   border: none;
-  background: #38444d;
-  color: #e7e9ea;
+  background: transparent;
+  color: #8b98a5;
   border-radius: 50%;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s;
+  transition: all 0.2s;
 }
 
-.xpo-toggle:hover {
-  background: #536471;
+.xpo-close:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
 }
 
 /* Content */
 .xpo-content {
   padding: 16px;
+  position: relative;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Loading State */
+.xpo-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: rgba(120, 86, 255, 0.1);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: #7856ff;
+}
+
+.xpo-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #7856ff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: xpo-spin 1s linear infinite;
+}
+
+@keyframes xpo-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Score Section */
 .xpo-score-section {
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+  transition: opacity 0.2s;
+}
+
+.xpo-score-header {
+  display: flex;
   align-items: center;
   gap: 16px;
-  margin-bottom: 16px;
 }
 
 .xpo-score-circle {
@@ -92,6 +172,7 @@
   align-items: center;
   justify-content: center;
   transition: border-color 0.3s;
+  flex-shrink: 0;
 }
 
 .xpo-score-value {
@@ -100,15 +181,29 @@
   transition: color 0.3s;
 }
 
+.xpo-score-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .xpo-score-label {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
+  color: #e7e9ea;
+}
+
+.xpo-score-reasoning {
+  font-size: 13px;
   color: #8b98a5;
+  line-height: 1.5;
+  /* full text display */
 }
 
 /* Breakdown Section */
 .xpo-breakdown {
   margin-bottom: 16px;
+  transition: opacity 0.2s;
 }
 
 .xpo-breakdown-item {
@@ -140,7 +235,16 @@
 .xpo-progress-fill {
   height: 100%;
   border-radius: 3px;
-  transition: width 0.3s, background-color 0.3s;
+  transition:
+    width 0.3s,
+    background-color 0.3s;
+}
+
+.xpo-breakdown-tooltip {
+  font-size: 12px;
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
 }
 
 /* Suggestions Section */
@@ -212,7 +316,8 @@
 
 /* Animations */
 @keyframes xpo-pulse {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
   }
   50% {
@@ -222,6 +327,109 @@
 
 .xpo-overlay.xpo-analyzing .xpo-score-circle {
   animation: xpo-pulse 1s infinite;
+}
+
+/* Improved Tweet Section */
+.xpo-improved-tweet {
+  margin-top: 12px;
+  margin-bottom: 20px; /* Add spacing below */
+  background: rgba(29, 155, 240, 0.05); /* Very subtle blue tint */
+  border: 1px solid rgba(29, 155, 240, 0.2);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.xpo-improved-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.xpo-improved-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1d9bf0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.xpo-improved-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #e7e9ea;
+  white-space: pre-wrap;
+}
+
+/* Custom scrollbar for improved text */
+.xpo-improved-text::-webkit-scrollbar {
+  width: 4px;
+}
+
+.xpo-improved-text::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+.xpo-copy-btn {
+  background: transparent;
+  border: 1px solid rgba(29, 155, 240, 0.3);
+  color: #1d9bf0;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.xpo-copy-btn:hover {
+  background: rgba(29, 155, 240, 0.1);
+  border-color: #1d9bf0;
+}
+
+/* AI Analyze Button */
+.xpo-analyze-ai-btn {
+  width: 100%;
+  padding: 10px 16px;
+  margin-bottom: 16px; /* Space below button */
+  margin-top: 0; /* No space above since it is first */
+  background: linear-gradient(135deg, #7856ff 0%, #1d9bf0 100%);
+  border: none;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.xpo-analyze-ai-btn:hover {
+  background: linear-gradient(135deg, #6344e0 0%, #1a8cd8 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(120, 86, 255, 0.3);
+}
+
+.xpo-analyze-ai-btn:active {
+  transform: translateY(0);
+}
+
+/* AI-enhanced styling */
+.xpo-overlay.xpo-ai-active {
+  border-color: #7856ff;
+}
+
+.xpo-overlay.xpo-ai-active .xpo-header {
+  background: #192734;
 }
 
 /* Responsive adjustments */
@@ -281,5 +489,13 @@
   .xpo-suggestions,
   .xpo-suggestion {
     border-color: #eff3f4;
+  }
+
+  .xpo-loading {
+    background: rgba(120, 86, 255, 0.05);
+  }
+
+  .xpo-score-reasoning {
+    color: #536471;
   }
 }

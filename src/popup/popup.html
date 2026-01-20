@@ -1,260 +1,470 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>X Post Optimizer</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X Post Optimizer</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-    body {
-      width: 320px;
-      min-height: 400px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #15202b;
-      color: #e7e9ea;
-      padding: 16px;
-    }
+      body {
+        width: 360px;
+        min-height: 400px;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background: #15202b;
+        color: #e7e9ea;
+        padding: 16px;
+      }
 
-    .header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid #38444d;
-    }
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #38444d;
+      }
 
-    .logo {
-      font-size: 32px;
-    }
+      .logo {
+        font-size: 32px;
+      }
 
-    .title {
-      font-size: 18px;
-      font-weight: 700;
-    }
+      .title {
+        font-size: 18px;
+        font-weight: 700;
+      }
 
-    .subtitle {
-      font-size: 12px;
-      color: #71767b;
-    }
+      .subtitle {
+        font-size: 12px;
+        color: #71767b;
+      }
 
-    .section {
-      margin-bottom: 20px;
-    }
+      .section {
+        margin-bottom: 20px;
+      }
 
-    .section-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      color: #1d9bf0;
-    }
+      .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #e7e9ea;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
 
-    .toggle-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px solid #38444d;
-    }
+      .toggle-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #38444d;
+      }
 
-    .toggle-label {
-      font-size: 14px;
-    }
+      .toggle-label {
+        font-size: 14px;
+      }
 
-    .toggle-description {
-      font-size: 12px;
-      color: #71767b;
-      margin-top: 4px;
-    }
+      .toggle-description {
+        font-size: 12px;
+        color: #71767b;
+        margin-top: 4px;
+      }
 
-    .toggle {
-      position: relative;
-      width: 44px;
-      height: 24px;
-    }
+      .toggle {
+        position: relative;
+        width: 44px;
+        height: 24px;
+        flex-shrink: 0;
+      }
 
-    .toggle input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
+      .toggle input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
 
-    .toggle-slider {
-      position: absolute;
-      cursor: pointer;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: #38444d;
-      transition: 0.3s;
-      border-radius: 24px;
-    }
+      .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #38444d;
+        transition: 0.3s;
+        border-radius: 24px;
+      }
 
-    .toggle-slider:before {
-      position: absolute;
-      content: "";
-      height: 18px;
-      width: 18px;
-      left: 3px;
-      bottom: 3px;
-      background-color: #e7e9ea;
-      transition: 0.3s;
-      border-radius: 50%;
-    }
+      .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: #e7e9ea;
+        transition: 0.3s;
+        border-radius: 50%;
+      }
 
-    .toggle input:checked + .toggle-slider {
-      background-color: #1d9bf0;
-    }
+      .toggle input:checked + .toggle-slider {
+        background-color: #1d9bf0;
+      }
 
-    .toggle input:checked + .toggle-slider:before {
-      transform: translateX(20px);
-    }
+      .toggle input:checked + .toggle-slider:before {
+        transform: translateX(20px);
+      }
 
-    .tips-section {
-      background: #192734;
-      border-radius: 12px;
-      padding: 16px;
-    }
+      .toggle input:disabled + .toggle-slider {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
 
-    .tip-item {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+      /* API Key Input */
+      .api-key-section {
+        background: #192734;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+        border: 1px solid #38444d;
+      }
 
-    .tip-item:last-child {
-      margin-bottom: 0;
-    }
+      .api-key-input-wrapper {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
 
-    .tip-icon {
-      font-size: 16px;
-      flex-shrink: 0;
-    }
+      .api-key-input {
+        flex: 1;
+        padding: 10px 12px;
+        background: #15202b;
+        border: 1px solid #38444d;
+        border-radius: 8px;
+        color: #e7e9ea;
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
 
-    .tip-text {
-      font-size: 13px;
-      line-height: 1.4;
-      color: #8b98a5;
-    }
+      .api-key-input:focus {
+        border-color: #1d9bf0;
+      }
 
-    .footer {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid #38444d;
-      text-align: center;
-    }
+      .api-key-input::placeholder {
+        color: #71767b;
+      }
 
-    .footer-text {
-      font-size: 12px;
-      color: #71767b;
-    }
+      .save-btn {
+        padding: 10px 16px;
+        background: #1d9bf0;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
 
-    .footer-link {
-      color: #1d9bf0;
-      text-decoration: none;
-    }
+      .save-btn:hover {
+        background: #1a8cd8;
+      }
 
-    .footer-link:hover {
-      text-decoration: underline;
-    }
+      .save-btn:disabled {
+        background: #38444d;
+        cursor: not-allowed;
+      }
 
-    .algorithm-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, #1d9bf0 0%, #7856ff 100%);
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 600;
-      margin-top: 8px;
-    }
-  </style>
-</head>
-<body>
-  <div class="header">
-    <span class="logo">📊</span>
-    <div>
-      <div class="title">X Post Optimizer</div>
-      <div class="subtitle">Maximize your reach</div>
-      <div class="algorithm-badge">
-        <span>⚡</span>
-        <span>Powered by Algorithm Insights</span>
-      </div>
-    </div>
-  </div>
+      .api-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        font-size: 12px;
+      }
 
-  <div class="section">
-    <div class="section-title">Settings</div>
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
 
-    <div class="toggle-row">
+      .status-dot.connected {
+        background: #22c55e;
+      }
+
+      .status-dot.disconnected {
+        background: #ef4444;
+      }
+
+      .status-dot.loading {
+        background: #eab308;
+        animation: pulse 1s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      /* AI Badge */
+      .ai-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: rgba(29, 155, 240, 0.1);
+        color: #1d9bf0;
+        border: 1px solid rgba(29, 155, 240, 0.2);
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .tips-section {
+        background: #192734;
+        border-radius: 12px;
+        padding: 16px;
+        border: 1px solid #38444d;
+      }
+
+      .tip-item {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .tip-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .tip-icon {
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+
+      .tip-text {
+        font-size: 13px;
+        line-height: 1.4;
+        color: #8b98a5;
+      }
+
+      .footer {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid #38444d;
+        text-align: center;
+      }
+
+      .footer-text {
+        font-size: 12px;
+        color: #71767b;
+      }
+
+      .footer-link {
+        color: #1d9bf0;
+        text-decoration: none;
+      }
+
+      .footer-link:hover {
+        text-decoration: underline;
+      }
+
+      .algorithm-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(29, 155, 240, 0.1);
+        color: #1d9bf0;
+        border: 1px solid rgba(29, 155, 240, 0.2);
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        margin-top: 8px;
+      }
+
+      .divider {
+        height: 1px;
+        background: #38444d;
+        margin: 16px 0;
+      }
+
+      .info-text {
+        font-size: 11px;
+        color: #71767b;
+        line-height: 1.4;
+        margin-top: 8px;
+      }
+
+      .info-text a {
+        color: #1d9bf0;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <span class="logo">📊</span>
       <div>
-        <div class="toggle-label">Enable Overlay</div>
-        <div class="toggle-description">Show score panel while composing</div>
-      </div>
-      <label class="toggle">
-        <input type="checkbox" id="enableOverlay" checked>
-        <span class="toggle-slider"></span>
-      </label>
-    </div>
-
-    <div class="toggle-row">
-      <div>
-        <div class="toggle-label">Auto-expand Panel</div>
-        <div class="toggle-description">Expand panel when typing</div>
-      </div>
-      <label class="toggle">
-        <input type="checkbox" id="autoExpand" checked>
-        <span class="toggle-slider"></span>
-      </label>
-    </div>
-
-    <div class="toggle-row">
-      <div>
-        <div class="toggle-label">Show Suggestions</div>
-        <div class="toggle-description">Display improvement tips</div>
-      </div>
-      <label class="toggle">
-        <input type="checkbox" id="showSuggestions" checked>
-        <span class="toggle-slider"></span>
-      </label>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">Quick Tips from the Algorithm</div>
-    <div class="tips-section">
-      <div class="tip-item">
-        <span class="tip-icon">🎯</span>
-        <span class="tip-text">Strong hooks increase dwell time - the algorithm tracks how long users read your post</span>
-      </div>
-      <div class="tip-item">
-        <span class="tip-icon">💬</span>
-        <span class="tip-text">Replies are weighted heavily - questions and CTAs boost your score significantly</span>
-      </div>
-      <div class="tip-item">
-        <span class="tip-icon">📸</span>
-        <span class="tip-text">Media gets special treatment - videos over 5s get a "Video Quality View" boost</span>
-      </div>
-      <div class="tip-item">
-        <span class="tip-icon">⚠️</span>
-        <span class="tip-text">Avoid triggers for mute/block/report - these have strong negative weights</span>
+        <div class="title">X Post Optimizer</div>
+        <div class="subtitle">Maximize your reach</div>
+        <div class="algorithm-badge">
+          <span>⚡</span>
+          <span>Powered by Algorithm Insights</span>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="footer">
-    <p class="footer-text">
-      Based on X's open-source algorithm
-    </p>
-  </div>
+    <!-- AI Settings Section -->
+    <div class="section">
+      <div class="section-title">
+        <span class="ai-badge">✨ AI</span>
+        OpenAI Integration
+      </div>
+      <div class="api-key-section">
+        <div style="font-size: 13px; color: #8b98a5">
+          Enter your OpenAI API key to enable AI-powered analysis
+        </div>
+        <div class="api-key-input-wrapper">
+          <input
+            type="password"
+            id="apiKeyInput"
+            class="api-key-input"
+            placeholder="sk-..."
+          />
+          <button id="saveApiKey" class="save-btn">Save</button>
+        </div>
+        <div class="api-status" id="apiStatus">
+          <span class="status-dot disconnected" id="statusDot"></span>
+          <span id="statusText">Not connected</span>
+        </div>
+        <div class="info-text">
+          Get your API key from
+          <a href="https://platform.openai.com/api-keys" target="_blank"
+            >OpenAI Platform</a
+          >
+        </div>
+      </div>
 
-  <script src="popup.js"></script>
-</body>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Enable AI Analysis</div>
+          <div class="toggle-description">
+            Use GPT for deeper content insights
+          </div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="enableAI" disabled />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Analyze Images</div>
+          <div class="toggle-description">
+            Use GPT-4 Vision for media analysis
+          </div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="analyzeImages" disabled />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <div class="section-title">General Settings</div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Enable Overlay</div>
+          <div class="toggle-description">Show score panel while composing</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="enableOverlay" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Auto-expand Panel</div>
+          <div class="toggle-description">Expand panel when typing</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="autoExpand" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Show Suggestions</div>
+          <div class="toggle-description">Display improvement tips</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="showSuggestions" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Quick Tips from the Algorithm</div>
+      <div class="tips-section">
+        <div class="tip-item">
+          <span class="tip-icon">🎯</span>
+          <span class="tip-text"
+            >Strong hooks increase dwell time - the algorithm tracks how long
+            users read your post</span
+          >
+        </div>
+        <div class="tip-item">
+          <span class="tip-icon">💬</span>
+          <span class="tip-text"
+            >Replies are weighted heavily - questions and CTAs boost your score
+            significantly</span
+          >
+        </div>
+        <div class="tip-item">
+          <span class="tip-icon">📸</span>
+          <span class="tip-text"
+            >Media gets special treatment - videos over 5s get a "Video Quality
+            View" boost</span
+          >
+        </div>
+        <div class="tip-item">
+          <span class="tip-icon">⚠️</span>
+          <span class="tip-text"
+            >Avoid triggers for mute/block/report - these have strong negative
+            weights</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p class="footer-text">Based on X's open-source algorithm</p>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
 </html>
